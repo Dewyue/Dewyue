@@ -23,7 +23,7 @@
 ---
 
 <details>
-<summary><strong>核心系统与代表产品</strong> · <sub>Flagship Systems & Products</sub> &nbsp;<code>4 个系统</code></summary>
+<summary><strong>核心系统与代表产品</strong> &nbsp;<code>4 个系统</code></summary>
 
 | 系统 / 产品 | 业务架构、工程深度与实测成果 | 技术栈与状态 |
 | :--- | :--- | :--- |
@@ -32,8 +32,9 @@
 | **企业经营参谋 Agent 与中台**<br/><sub>驻场 FDE · 产品与设计系统</sub> | **教育 toB 数字化中台 + 权限受控智能问数**：将分散的人事/财务表格汇总入库，推进兼职教师多模板合同标准化与可封表、可审计财务流水线；落地**角色权限受控的智能问数 / 经营参谋 Agent**（数据层鉴权 → 查真实业务数据 → 局势判断 → 人工确认后拟派督办）。统一多品牌 Soft Bento 工作台，并将视觉与验收口径沉淀进 **Figma 组件 + Cursor Skills**。 | `FastAPI · RBAC Agent`<br/>`Figma 设计系统`<br/>`Cursor Skills`<br/>`内部生产运行` |
 | **书中人（Book Personae）**<br/><sub>独立 AI 产品</sub> | 上传 **PDF / EPUB / TXT / MD**，自动识别作者与主要角色并蒸馏为可对话的 AI 分身，按原著声口流式回答并**展开原文引用**；按账号隔离书架、自带密钥。日常直接拿它把正在精读的长篇技术书（如李博杰《深入理解 AI Agent》）蒸馏成可随时追问的作者分身辅助深读。 | `全栈 Web · RAG`<br/>`角色分身蒸馏`<br/>[在线体验](https://bookpersonae.dewyue.com) · [仓库](https://github.com/Dewyue/book-personae) |
 
+</details>
 <details>
-<summary><sub>🌐 English · Flagship Systems & Products</sub></summary>
+<summary><sub>🌐 Flagship Systems &amp; Products &nbsp;<code>4 Systems</code></sub></summary>
 
 | System / Product | Architecture, Engineering Depth & Verified Outcomes | Stack & Status |
 | :--- | :--- | :--- |
@@ -44,10 +45,8 @@
 
 </details>
 
-</details>
-
 <details>
-<summary><strong>关键工程决策（人真正拉开差距的地方）</strong> · <sub>Key Engineering Decisions</sub> &nbsp;<code>5 个取舍</code></summary>
+<summary><strong>关键工程决策（人真正拉开差距的地方）</strong> &nbsp;<code>5 个取舍</code></summary>
 
 ![Architecture](https://img.shields.io/badge/架构取舍-独立部署_%2F_零侵入旧_CRM-0a4fd8?style=flat-square&labelColor=1d1d1f)
 ![Evals](https://img.shields.io/badge/解耦评测-Dev_%2F_Holdout_%2F_Oracle_RAG-1e4b8f?style=flat-square&labelColor=1d1d1f)
@@ -65,8 +64,9 @@
 5. **用现场渠道事实纠偏方案，用「多气泡偏好对」解决话术机器味**
    - 销冠大脑项目中，蹲点发现一线真实动作是「先电话、后个人微信跟进」，及时叫停了与业务错配的企微监听方向；并把「AI 话术太官方」转化为可训练的 **`(脱敏上下文, AI 官方稿 Rejected, 真人多气泡连发 Chosen)`** 对照飞轮（客户端 30–60 秒未采纳自动脱敏捕获 + 销冠盲测验收），打通从短期 Prompt 规范到长期 Few-Shot / DPO 的演进路径。
 
+</details>
 <details>
-<summary><sub>🌐 English · Key Engineering Decisions</sub></summary>
+<summary><sub>🌐 Key Engineering Decisions (Where Humans Matter Most) &nbsp;<code>5 Decisions</code></sub></summary>
 
 ![Architecture](https://img.shields.io/badge/Architecture-Independent_Service_%2F_Zero_CRM_Lock--In-0a4fd8?style=flat-square&labelColor=1d1d1f)
 ![Evals](https://img.shields.io/badge/Decoupled_Evals-Dev_%2F_Holdout_%2F_Oracle_RAG-1e4b8f?style=flat-square&labelColor=1d1d1f)
@@ -86,10 +86,8 @@
 
 </details>
 
-</details>
-
 <details>
-<summary><strong>我的 FDE 交付方法论与技术底座</strong> · <sub>FDE Methodology & Technical Foundations</sub> &nbsp;<code>MySQL · Seedance 2.0 · 小红书</code></summary>
+<summary><strong>我的 FDE 交付方法论与技术底座</strong> &nbsp;<code>MySQL · Seedance 2.0 · 小红书</code></summary>
 
 - **1. 蹲点翻真单，绝不问「你们 SOP 是什么」**：用自建的**《摸业务 SOP 五问清单》**带主管 30 分钟过 10–20 个近期真单（触发入口 → Read Tools → Write Tool Schema → 升级路由 → 工具层 RBAC 与人工确认红线），3–5 天同步产出真实架构与首批 Eval 测试集。
 - **2. 拆分「流程 / 数字化 / 模型」，数据没打通前敢于说「先不做 AI」**：绝不在三张对不齐的表上面硬套智能体；先收口数据源与单一事实源，划死**「不做清单」**，选一条两周可验证的垂直主线打穿 MVP。
@@ -97,8 +95,9 @@
 - **4. 以 MySQL 为转型第一站 + 人工 Code Review**：系统学完整本 **MySQL** 教材并刷完整套习题打下扎实的关系型数据建模底子，进而拓展至 `Python / FastAPI / TypeScript / React / Astro / SQLite` 实战交付，坚持对 AI 生成代码做独立架构与安全审查、配齐自动化测试，严守「先本地预览、确认后再上线」。
 - **5. 大模型一线实践底子**：在**字节跳动**深度参与**即梦 AI 视频大模型（Seedance 2.0）**的多模态 Prompt Engineering（该模型训练发布后因强悍能力引发国内外广泛热议），在**小红书**负责大模型语料标注体系搭建与 badcase 治理。
 
+</details>
 <details>
-<summary><sub>🌐 English · FDE Methodology & Technical Foundations</sub></summary>
+<summary><sub>🌐 My FDE Delivery Methodology &amp; Technical Foundations &nbsp;<code>MySQL · Seedance 2.0 · Xiaohongshu</code></sub></summary>
 
 - **1. Shadow Real Cases, Never Ask "What's Your SOP?"** — Run a **5-Question Pre-Architecture Audit** over 10–20 real recent cases (*Trigger → Read Tools/Tables → Write Schema → Stalling/Escalation → Tool-Layer RBAC & HITL*). Produces both the real system boundary and the first Eval set in 3–5 days.
 - **2. Separate Process, Digitization, and AI** — Classify every pain point into *Process / Digitization / Model*. Push back on "AI-first" when three underlying tables don't align; lock an explicit **Non-Goals list** and slice a 2-week verifiable vertical MVP.
@@ -108,20 +107,17 @@
 
 </details>
 
-</details>
-
 <details>
-<summary><strong>正在精读与代码之外</strong> · <sub>Currently Reading & Beyond Code</sub> &nbsp;<code>深入理解 AI Agent · 书中人</code></summary>
+<summary><strong>正在精读与代码之外</strong> &nbsp;<code>深入理解 AI Agent · 书中人</code></summary>
 
 - **📚 正在精读**：李博杰《深入理解 AI Agent：设计原理与工程实践》——重点把书里的 **Harness 工程（模型之外的竞争力）、观察/动作空间边界与护栏编排** 对照印证到一线 FDE 生产系统里，也顺手丢进了自己做的 [书中人](https://bookpersonae.dewyue.com) 里边问边读。
 - **🌊 代码之外**：[在线简历](https://www.dewyue.com/resume) · [完整作品与主页](https://www.dewyue.com/projects) · [潜水 · 街舞 · 攀岩 · 观影与咖啡](https://www.dewyue.com/interests) — *Just do it, Just Dewy.*
 
+</details>
 <details>
-<summary><sub>🌐 English · Currently Reading & Beyond Code</sub></summary>
+<summary><sub>🌐 Currently Reading &amp; Beyond Code &nbsp;<code>AI Agents in Depth · Book Personae</code></sub></summary>
 
 - **📚 Currently Reading**: Bojie Li, *AI Agents in Depth: Design Principles and Engineering Practices* (*深入理解 AI Agent：设计原理与工程实践*) — cross-checking **Harness engineering, observation/action space boundaries, and guardrail orchestration** directly against production FDE systems, and dogfooding it inside [Book Personae](https://bookpersonae.dewyue.com) as a citation-backed study companion.
 - **🌊 Beyond Code**: [Online Resume](https://www.dewyue.com/en/resume) · [Full Portfolio](https://www.dewyue.com/en/projects) · [Scuba/Free Diving · Street Dance · Climbing · Cinema & Coffee](https://www.dewyue.com/en/interests) — *Just do it, Just Dewy.*
-
-</details>
 
 </details>
