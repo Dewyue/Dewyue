@@ -9,56 +9,12 @@
 
 > 进到企业一线看真实流程，分清真需求和伪需求、先画好不做清单，再亲手把克制好用、经得起评测和故障考验的 AI 工具写出来，交到业务手里每天用起来。
 
-🌐 [dewyue.com](https://www.dewyue.com) · [English Site](https://www.dewyue.com/en) · 📖 [工程综述与方法论](https://www.dewyue.com/overview) · 📄 [在线简历](https://www.dewyue.com/resume) · [![Email](https://img.shields.io/badge/Email-iKevinAyuso%40163.com-e8effc?style=flat-square&labelColor=0a4fd8)](mailto:iKevinAyuso@163.com)
-
----
-
-### 核心系统与代表产品
-
-| 系统 / 产品 | 一句话与核心实测成果 | 技术栈与状态 |
-| :--- | :--- | :--- |
-| **学服工作台**<br/><sub>驻场 FDE · 端到端交付</sub> | 教育 toB 教务与班主任双主线 AI 工作台（三角色 RBAC + 横向强隔离，两段式双模型流水线 + 7 类故障降级）。200 题脱敏盲测 **Dev +32.5 pp / Holdout +20.0 pp**（P50 0.59s），58 题解耦 RAG 评测 **0% 越权/PII 泄露**。 | `Python · FastAPI`<br/>`SQLite · OAuth CLI`<br/>`内部生产运行` |
-| **销冠大脑**<br/><sub>驻场 FDE · 产品与数据飞轮</sub> | 高客单教育销售实时辅助（销冠话术 / 相似案例 / 权威政策）。跟岗纠偏放弃错配监听方案，落地 `K01–K10` **多气泡偏好飞轮（Rejected vs Chosen）**、30–60s 被动回流与 1–3 分制销冠盲测。 | `现场调研 · EDD`<br/>`偏好 Schema / DPO`<br/>`一线试点回流` |
-| **企业经营参谋与中台**<br/><sub>驻场 FDE · 产品与设计系统</sub> | 教育 toB 人事/财务数字化中台 + **角色权限受控的智能问数 / 经营参谋 Agent**（鉴权查数 → 局势判断 → 人工确认督办），并将多品牌 Soft Bento 规范沉淀进 Figma 组件与 Cursor Skills。 | `FastAPI · RBAC Agent`<br/>`Figma · Cursor Skills`<br/>`内部生产运行` |
-| **书中人（Book Personae）**<br/><sub>独立 AI 产品</sub> | 上传 PDF / EPUB / TXT / MD 蒸馏作者与主角 AI 分身，按原著声口流式对话并**展开原文引用**（账号隔离 + BYOK）。日常用来深读技术书。 | `全栈 Web · RAG`<br/>[在线体验](https://bookpersonae.dewyue.com) · [仓库](https://github.com/Dewyue/book-personae) |
-
----
+- 🌐 个人主页：[https://www.dewyue.com](https://www.dewyue.com) · [English Site](https://www.dewyue.com/en)
+- 📖 工程综述：[认识 Dewy：一线驻场 FDE 架构、关键工程决策与交付方法论](https://www.dewyue.com/overview)
+- 📄 在线简历：[https://www.dewyue.com/resume](https://www.dewyue.com/resume) · [![Email](https://img.shields.io/badge/Email-iKevinAyuso%40163.com-e8effc?style=flat-square&labelColor=0a4fd8)](mailto:iKevinAyuso@163.com)
 
 <details>
-<summary><strong>关键工程决策（5 个架构、评测与安全取舍）</strong> — 点击展开</summary>
-
-<br/>
-
-![Architecture](https://img.shields.io/badge/架构取舍-独立部署_%2F_零侵入旧_CRM-0a4fd8?style=flat-square&labelColor=1d1d1f)
-![Evals](https://img.shields.io/badge/解耦评测-Dev_%2F_Holdout_%2F_Oracle_RAG-1e4b8f?style=flat-square&labelColor=1d1d1f)
-![Safety](https://img.shields.io/badge/安全与兜底-Fail--Closed_%2F_个人_OAuth_%2F_5_分钟回退-3b5370?style=flat-square&labelColor=1d1d1f)
-![Flywheel](https://img.shields.io/badge/数据飞轮-多气泡_Rejected_vs_Chosen-48484a?style=flat-square&labelColor=1d1d1f)
-
-1. **独立轻服务 + 确定性事务代码，拒绝过早重耦合与框架堆砌** — 面对 46 模块存量 Java/Spring CRM，选择 `FastAPI + SQLite` 独立部署与复合幂等键控状态；本机 H2 实测存量接口后输出零侵入 SSO/企微契约，保证主库零写入与**5 分钟一键回退**。
-2. **两层意图架构（5 类动作路由 × 14 个诊断切片）** — 拒绝照搬前端电销 70+ 意图树，顶层收敛为 5 个动作路由（`knowledge / crm / clarify / human / direct`）；锁闭 Holdout 主标签 **+20.0 pp** 至 71.2%（P50 0.59s），确定性护栏 **5/5 命中、0 误伤**。
-3. **解耦检验 RAG 检索层与生成层，戳破「高命中率」虚假繁荣** — 58 题实时检索 vs Oracle 对照证明大模型在找对文档（直接可用率 90%）和零命中拒答时**幻觉率均为 0%**，真正根因是 **65.5% 噪声文档污染**导致的 26.3% 张冠李戴；通过检索降噪 + 8 篇填空式 P0/P1 补缺模板（上传云端 1 分钟生效）根治。
-4. **Fail-Closed 安全底线、按人隔离 OAuth 与 7 类故障降级** — 学员 PII 严禁外发大模型；权限下沉代码与工具层；按老师独立 OAuth 设备流隔离权限（无超级 Token）；名单 `modifyTime` 变更强制返回 `409`；回执不明锁 `unknown_receipt` 严禁盲重试；7 类依赖故障全量自动降级。
-5. **用现场渠道事实纠偏方案，用「多气泡偏好对」解决话术机器味** — 蹲点发现销售真实路径是「先电话、后个人微信」，及时叫停错配的企微监听方向；把「太官方」转化为 `(脱敏上下文, Rejected 官方稿, Chosen 2–4 条短气泡)` 飞轮与盲测验收。
-
-> 完整架构图与细节见 [工程综述（dewyue.com/overview）](https://www.dewyue.com/overview)
-
-</details>
-
-<details>
-<summary><strong>FDE 交付方法论、MySQL 底座与大模型经历（字节即梦 Seedance 2.0 / 小红书）</strong> — 点击展开</summary>
-
-<br/>
-
-- **1. 蹲点翻真单，绝不问「你们 SOP 是什么」**：用自建《摸业务 SOP 五问清单》带主管 30 分钟过 10–20 个近期真单（触发 → Read Tools → Write Schema → 升级路由 → 工具层 RBAC/HITL），3–5 天同步产出真实边界与首批 Eval 集。
-- **2. 拆分「流程 / 数字化 / 模型」**：三张表没对齐前敢于先不做 AI；先收口单一事实源、划死「不做清单」，选一条两周可验证的垂直主线打穿 MVP。
-- **3. 评测驱动开发（EDD）与诚实净工时 ROI 台账**：上线前先锁死安全红线（零越权、零未经授权外发、零关键政策编造）；算收益时扣除审核、改稿、转人工、返工与运维工时，只认**真实净节省工时**。
-- **4. 以 MySQL 为转型第一站 + 人工 Code Review**：系统学完整本 **MySQL** 教材并刷完整套习题打下扎实的关系型数据建模底子，进而拓展至 `Python / FastAPI / TypeScript / React / Astro / SQLite` 实战交付，坚持人工审查代码、配齐自动化测试与先本地预览再上线。
-- **5. 大模型一线经历**：在**字节跳动**深度参与**即梦 AI 视频大模型（Seedance 2.0）**的多模态 Prompt Engineering（该模型训练发布后凭借强悍能力引发国内外广泛热议），在**小红书**负责大模型语料标注体系搭建与 badcase 治理。
-
-</details>
-
-<details>
-<summary><strong>🌐 English Version</strong> — click to expand on this page</summary>
+<summary><strong>🌐 English Version</strong>&nbsp;&nbsp;<img src="https://img.shields.io/badge/Expand_%2F_Collapse-0a4fd8?style=flat-square" height="20" align="absmiddle" alt="Expand / Collapse" /></summary>
 
 <br/>
 
@@ -66,22 +22,93 @@
 
 > I work on-site with real teams to separate genuine operational bottlenecks from surface wishes, lock clear non-goals, and build calm, tested AI tools people actually rely on every day — grounded in field discovery, decoupled evals, fail-closed guardrails, and honest scoping.
 
-🌐 [dewyue.com/en](https://www.dewyue.com/en) · 📖 [Engineering Overview](https://www.dewyue.com/en/overview) · 📄 [Online Resume](https://www.dewyue.com/en/resume) · 🧩 [Selected Work](https://www.dewyue.com/en/projects)
+- 🌐 Website: [https://www.dewyue.com/en](https://www.dewyue.com/en)
+- 📖 Engineering Overview: [Meet Dewy: On-Site FDE Architecture, Key Decisions & Playbook](https://www.dewyue.com/en/overview)
+- 📄 Online Resume: [https://www.dewyue.com/en/resume](https://www.dewyue.com/en/resume) · [Selected Work](https://www.dewyue.com/en/projects)
 
-| System / Product | Core Scope & Verified Outcomes | Stack & Status |
+#### Flagship Systems & Products
+
+| System / Product | Architecture, Engineering Depth & Verified Outcomes | Stack & Status |
 | :--- | :--- | :--- |
-| **Student Ops AI Workbench**<br/><sub>On-Site FDE · End-to-End</sub> | Dual-track B2B EdTech production workbench (3-role RBAC + horizontal isolation, 2-stage dual-model pipeline, 7 fallback modes). **+32.5 pp Dev / +20.0 pp locked Holdout** routing accuracy (200 cases, 0.59s P50), **0% PII/privilege leakage** across 58 decoupled RAG evals. | `Python · FastAPI`<br/>`SQLite · OAuth CLI`<br/>`Live in Production` |
-| **Top-Sales AI Brain**<br/><sub>On-Site FDE · Product & Data Flywheel</sub> | High-ticket education sales co-pilot (Reply Suggestions, Similar Deals, Policy Citations). Killed mismatched IM-wiretapping via shadowing; built `K01–K10` **bubble-split preference flywheel (`Rejected` vs `Chosen`)**, 30–60s passive capture, and blind top-rep evals. | `Field Discovery · EDD`<br/>`Preference Schema / DPO`<br/>`On-Site Rollout` |
-| **Enterprise Ops Advisor & Back-Office**<br/><sub>On-Site FDE · Product & Design Systems</sub> | HR/finance digitization + **role-permissioned natural-language Ops Advisor Agent** (data-layer RBAC → live query → brief → human-confirmed dispatch). Unified multi-brand Soft Bento UI in Figma + Cursor Skills. | `FastAPI · RBAC Agent`<br/>`Figma · Cursor Skills`<br/>`Live in Production` |
-| **Book Personae**<br/><sub>Independent AI Product</sub> | Upload PDF / EPUB / TXT / MD to distill author & character AI personas with **expandable grounded citations** and BYOK privacy. Dogfooded daily on technical books. | `Full-Stack Web · RAG`<br/>[Live App](https://bookpersonae.dewyue.com) · [Repo](https://github.com/Dewyue/book-personae) |
+| **Student Ops AI Workbench**<br/><sub>On-Site FDE · End-to-End</sub> | **Dual-track B2B EdTech production workbench** (strict 3-role RBAC + horizontal advisor isolation): ① **Academic Ops Broadcasts** — live cloud roster sync with `modifyTime` staleness locks, de-identified LLM drafting, deterministic eligibility filtering & multi-attachment CRM dispatch bundles; ② **Advisor 1-on-1 AI Reply Assistant & `@me` Triage** — idempotent IM webhook ingestion (`message_id` dedup), sub-second **2-stage pipeline (5-class intent router + deterministic guardrails → allowlisted enterprise KB search → grounded LLM drafting)**, and IM chat sidebar 1-click fill.<br/>**Verified**: **+32.5 pp Dev / +20.0 pp locked Holdout** primary routing accuracy (200 de-identified multi-turn cases, 0.59s P50), **100% media-check & compliance escalation**, **0% PII/privilege leakage across 58 decoupled RAG evals**, **7 automatic fallback modes**, 19 automated tests. | `Python 3.12 · FastAPI`<br/>`SQLite · OAuth CLI`<br/>`PBKDF2 · REST / Webhook`<br/>`Live in Production` |
+| **Top-Sales AI Brain**<br/><sub>On-Site FDE · Product & Data Flywheel</sub> | **Real-time conversion co-pilot & preference flywheel** for high-ticket education sales across three modules: *Reply Suggestions*, *Similar Deal Cases*, and *Verified Official Policy Citations*. Killed non-compliant IM-wiretapping proposals early via field shadowing; designed a **5-field anonymized bubble-split schema (`Rejected` corporate AI draft vs. `Chosen` 2–4 natural human bubbles + media action)** across 10 conversion bottlenecks (`K01–K10`), a zero-corporate-speak spec, a passive 30–60s non-adoption capture flywheel for Few-Shot / DPO tuning, and blind 1–3 top-rep evaluations with policy-conflict verification guards. | `Field Discovery · EDD`<br/>`Preference Schema / DPO`<br/>`Blind A/B Eval`<br/>`On-Site Rollout` |
+| **Enterprise Ops Advisor & Back-Office**<br/><sub>On-Site FDE · Product & Design Systems</sub> | **B2B operational digitization + permissioned AI advisor**: consolidated fragmented HR/finance spreadsheets into structured records, standardized multi-template part-time instructor contracts and auditable payroll/commission pipelines, and shipped a **role-permissioned natural-language Ops Advisor Agent** (data-layer RBAC → live query → situation brief → human-confirmed task dispatch). Unified multi-brand Soft Bento workspaces and codified visual & acceptance specs into **Figma components + Cursor Skills**. | `FastAPI · RBAC Agent`<br/>`Figma Design Systems`<br/>`Cursor Skills`<br/>`Live in Production` |
+| **Book Personae**<br/><sub>Independent AI Product</sub> | Upload **PDF / EPUB / TXT / MD** to distill author & main character AI personas that converse in authentic voice with **expandable grounded citations**; per-account isolated bookshelves and BYOK privacy. Dogfooded daily to interrogate long-form technical books I am reading (such as Bojie Li's *AI Agents in Depth*). | `Full-Stack Web · RAG`<br/>`Persona Distillation`<br/>[Live App](https://bookpersonae.dewyue.com) · [Repo](https://github.com/Dewyue/book-personae) |
 
-- **Key Decisions**: Independent `FastAPI + SQLite` service with 5-minute killswitch rollback over legacy CRM coupling; 2-tier intent taxonomy (5 action routes × 14 diagnostic slices); decoupled live-vs-Oracle RAG eval proving 0% LLM hallucination on grounded hits & fixing 65.5% noisy retrieval; fail-closed per-user OAuth & HTTP `409` staleness locks; bubble-split preference flywheel.
-- **Foundations & Background**: Started my engineering transition by studying an entire **MySQL** textbook cover-to-cover with the full problem set; contributed multimodal Prompt Engineering to **ByteDance's Jimeng AI Seedance 2.0** video model (widely acclaimed domestically and internationally upon release) and LLM corpus/badcase workflows at **Xiaohongshu**.
-- **Currently Reading**: Bojie Li, *AI Agents in Depth* (*深入理解 AI Agent：设计原理与工程实践*), dogfooded daily inside [Book Personae](https://bookpersonae.dewyue.com).
+#### Key Engineering Decisions
+
+1. **Decoupled Service & Plain Deterministic Code Over Premature Orchestration** — Built the workbench as an independent `FastAPI + SQLite` service with explicit DB transactions and composite idempotency keys (`batch + version + student + task`) rather than coupling directly to a 46-module legacy Java/Spring CRM. Verified legacy CRM task APIs locally against H2 first, guaranteeing zero core-DB writes and a **5-minute full killswitch rollback**.
+2. **2-Tier Intent Taxonomy (5 Action Routes × 14 Diagnostic Slices)** — Refused to copy sales' 70+ intent tree into post-sales ops. Locked top-level routing to **5 operational actions** (`knowledge / crm / clarify / human / direct`), lifting locked Holdout primary accuracy by **+20.0 pp** (71.2%, 0.59s P50) with **0 false positives** on guardrail overrides.
+3. **Decoupling Retrieval from Generation in RAG** — On 58 real de-identified knowledge queries, raw hit rate looked high (`87.9%`), yet decoupled live-vs-Oracle testing proved **0% LLM hallucination on grounded hits (90% directly usable) and 0% on zero-hit abstentions** — while **65.5% noisy retrieval hits** caused **26.3% misattribution hallucinations**. Fixed via query denoising, exclusion filters, and 8 fill-in-the-blank P0/P1 KB templates that go live in 1 minute without code changes.
+4. **Fail-Closed Security, Per-User OAuth & 7-Mode Degradation** — Zero student PII sent to external LLMs; permissions live in code/tool layers. Per-teacher OAuth device-flow directories (zero shared god-token), HTTP `409` on stale `modifyTime`, `unknown_receipt` locks (never blind retry), and 7 automatic local fallbacks.
+5. **Channel Reality & Bubble-Split Preference Engineering** — Field shadowing revealed reps call first and message on personal IM, avoiding wasted sidebar integrations; turned *"AI sounds too corporate"* into a **`(Context, Rejected AI, Chosen Human Bubbles)`** flywheel with passive 30–60s capture and blind top-rep evals.
+
+#### Delivery Playbook, Foundations & Currently Reading
+
+- **5-Question Pre-Architecture Audit** over 10–20 real recent cases → produces system boundaries & first Eval set in 3–5 days; **separate Process / Digitization / Model**, lock explicit **Non-Goals**, and measure **net minutes saved** after review/rework overhead.
+- **Relational Roots (MySQL First)**: Started my engineering transition by studying an entire **MySQL** textbook cover-to-cover and completing the full problem set before expanding into `Python / FastAPI / TypeScript / React / Astro / SQLite` with manual code review & automated tests.
+- **Foundation Model & Data Experience**: Multimodal Prompt Engineering for **ByteDance's Jimeng AI Seedance 2.0** video model (widely acclaimed domestically and internationally upon release), plus LLM corpus guidelines and badcase triage at **Xiaohongshu**.
+- **Currently Reading**: Bojie Li, *AI Agents in Depth* (*深入理解 AI Agent：设计原理与工程实践*) — cross-checking Harness engineering & guardrail orchestration against production FDE systems, dogfooded daily inside [Book Personae](https://bookpersonae.dewyue.com).
+- **Beyond Code**: [Online Resume](https://www.dewyue.com/en/resume) · [Full Portfolio](https://www.dewyue.com/en/projects) · [Diving · Street Dance · Climbing · Cinema & Coffee](https://www.dewyue.com/en/interests) — *Just do it, Just Dewy.*
 
 </details>
 
 ---
 
-- **📚 正在精读**：李博杰《深入理解 AI Agent：设计原理与工程实践》——把 **Harness 工程与护栏编排**对照印证到生产交付里，顺手丢进 [书中人](https://bookpersonae.dewyue.com) 边问边读。
-- **🌊 代码之外**：[在线简历](https://www.dewyue.com/resume) · [完整作品](https://www.dewyue.com/projects) · [潜水 · 街舞 · 攀岩 · 观影与咖啡](https://www.dewyue.com/interests) — *Just do it, Just Dewy.*
+<details>
+<summary><h3>核心系统与代表产品&nbsp;&nbsp;<img src="https://img.shields.io/badge/4_%E4%B8%AA%E9%A1%B9%E7%9B%AE-%E5%B1%95%E5%BC%80_%2F_%E6%8A%98%E5%8F%A0-0a4fd8?style=flat-square&labelColor=1d1d1f" height="20" align="absmiddle" alt="展开 / 折叠" /></h3></summary>
+
+| 系统 / 产品 | 业务架构、工程深度与实测成果 | 技术栈与状态 |
+| :--- | :--- | :--- |
+| **学服工作台**<br/><sub>驻场 FDE · 端到端独立交付</sub> | **教育 toB 教务与班主任双主线 AI 协同工作台**（前后端三角色 RBAC 强隔离 + 班主任横向严格隔离）：① **教务通知直达学生** — 实时检录云端在线表格并强校验 `modifyTime` 防过期误发、去敏拟稿、确定性退费/异常学籍拦截与最多 9 附件群发素材包；② **班主任 1 对 1 AI 回复助手与 `@我` 待办** — 幂等进站 Webhook（按 `message_id` 去重）、亚秒级**两段式双模型流水线（5 类意图分流 + 确定性护栏 → 白名单企业知识库实时检索 → 有据拟稿）**，配套企微聊天侧边栏一键填入与改写率留痕。<br/>**实测证据**：200 题脱敏多轮评测 **Dev +32.5 pp / 锁闭 Holdout +20.0 pp**（P50 约 0.59s），**看图与合规红线 100% 拦截**，58 题解耦 RAG 评测 **0% 越权/PII 泄露**，落地 **7 类故障自动降级**与 19 项自动化测试。 | `Python 3.12 · FastAPI`<br/>`SQLite · OAuth CLI`<br/>`PBKDF2 · REST / Webhook`<br/>`内部生产运行` |
+| **销冠大脑（销售 AI 提效）**<br/><sub>驻场 FDE · 产品提案与数据飞轮</sub> | 面向高客单教育销售的实时辅助与话术飞轮，覆盖**销冠话术、相似成交案例、权威政策出处**三大模块。驻场跟岗第 2 天即基于合规与渠道事实否决「强接企微侧边栏 / 监听个人微信」误判，收敛为零侵入旁路助手；针对「AI 话术太官方」核心痛点，设计覆盖 10 个转化卡点（`K01–K10`）的**五字段多气泡脱敏偏好 Schema（`Rejected` 官方稿 vs `Chosen` 真人 2–4 条短气泡连发 + 配图动作）**、去官话规范、30–60 秒未采纳被动回流机制（反哺 Few-Shot / DPO），以及 1–3 分制销冠盲测与报考政策冲突校验。 | `现场调研 · EDD`<br/>`偏好 Schema / DPO`<br/>`销冠盲测 A/B`<br/>`一线试点回流` |
+| **企业经营参谋 Agent 与中台**<br/><sub>驻场 FDE · 产品与设计系统</sub> | **教育 toB 数字化中台 + 权限受控智能问数**：将分散的人事/财务表格汇总入库，推进兼职教师多模板合同标准化与可封表、可审计财务流水线；落地**角色权限受控的智能问数 / 经营参谋 Agent**（数据层鉴权 → 查真实业务数据 → 局势判断 → 人工确认后拟派督办）。统一多品牌 Soft Bento 工作台，并将视觉与验收口径沉淀进 **Figma 组件 + Cursor Skills**。 | `FastAPI · RBAC Agent`<br/>`Figma 设计系统`<br/>`Cursor Skills`<br/>`内部生产运行` |
+| **书中人（Book Personae）**<br/><sub>独立 AI 产品</sub> | 上传 **PDF / EPUB / TXT / MD**，自动识别作者与主要角色并蒸馏为可对话的 AI 分身，按原著声口流式回答并**展开原文引用**；按账号隔离书架、自带密钥。日常直接拿它把正在精读的长篇技术书（如李博杰《深入理解 AI Agent》）蒸馏成可随时追问的作者分身辅助深读。 | `全栈 Web · RAG`<br/>`角色分身蒸馏`<br/>[在线体验](https://bookpersonae.dewyue.com) · [仓库](https://github.com/Dewyue/book-personae) |
+
+</details>
+
+---
+
+<details>
+<summary><h3>关键工程决策（人真正拉开差距的地方）&nbsp;&nbsp;<img src="https://img.shields.io/badge/5_%E4%B8%AA%E5%8F%96%E8%88%8D-%E5%B1%95%E5%BC%80_%2F_%E6%8A%98%E5%8F%A0-0a4fd8?style=flat-square&labelColor=1d1d1f" height="20" align="absmiddle" alt="展开 / 折叠" /></h3></summary>
+
+![Architecture](https://img.shields.io/badge/架构取舍-独立部署_%2F_零侵入旧_CRM-0a4fd8?style=flat-square&labelColor=1d1d1f)
+![Evals](https://img.shields.io/badge/解耦评测-Dev_%2F_Holdout_%2F_Oracle_RAG-1e4b8f?style=flat-square&labelColor=1d1d1f)
+![Safety](https://img.shields.io/badge/安全与兜底-Fail--Closed_%2F_个人_OAuth_%2F_5_分钟回退-3b5370?style=flat-square&labelColor=1d1d1f)
+![Flywheel](https://img.shields.io/badge/数据飞轮-多气泡_Rejected_vs_Chosen-48484a?style=flat-square&labelColor=1d1d1f)
+
+1. **独立轻服务 + 确定性事务代码，拒绝过早重耦合与框架堆砌**
+   - 面对 46 模块存量 Java/Spring CRM，没有盲目重写旧系统，也没有在流程可控阶段硬上重型编排框架，而是选择 **`FastAPI + SQLite` 独立部署**，用显式数据库事务 + 复合幂等键（`批次 + 版本 + 学员 + 事项`）控状态。同时本机编译并用 H2 实测了存量 CRM 任务接口，据此写出零侵入的 SSO 与企微对接契约——确保主业务数据零锁死，故障时**5 分钟一键总闸回退**。
+2. **坚持两层意图架构（5 类动作路由 × 14 个诊断切片），拒绝盲目照搬 70+ 意图树**
+   - 明确拒绝把前端电销 70+ 细分意图树照搬到后端学服，顶层路由收敛为 **5 个可执行动作**（`knowledge / crm / clarify / human / direct`），下挂 14 个业务二级切片仅作评测归因与精排。在全程锁闭的 80 题 Holdout 盲测上，5 类 F1 全面提升（主标签 **+20.0 pp** 至 71.2%，P50 延迟 0.59s），确定性护栏 **5/5 命中、0 次误伤**。
+3. **解耦检验 RAG 检索层与生成层，戳破「高命中率」虚假繁荣**
+   - 在 58 道真实脱敏 `knowledge` 题上，表面命中率高达 `87.9%`，但通过「实时检索 vs Oracle 知识库」解耦对照实测证明：**大模型在找对文档（直接可用率 90%）和零命中拒答（100% 稳妥）时幻觉率均为 0%**；真正导致 20.7% 不可用的是 **65.5% 的噪声文档污染**（试题 PDF 混放政策空间 + 检索词漏词/标点污染）引发的 26.3% 张冠李戴。据此把问题从「盲调 Prompt」转化为检索降噪 + **8 篇 P0/P1 填空式知识库补缺模板**（业务填完传云端文档 1 分钟实时生效，无需改代码）。
+4. **Fail-Closed 安全底线、按人隔离 OAuth 与 7 类故障降级**
+   - 学员 PII 严禁外发外部大模型；权限校验下沉代码与工具层，不靠 Prompt 劝说。每位老师通过 OAuth 设备流独立绑定本人云端权限目录（无共享超级 Token）。名单 `modifyTime` 变更或含异常学籍强制返回 `409`；群发回执不明锁定为 `unknown_receipt` 严禁盲重试；7 类外部依赖故障全部预置本地确定性降级方案，并配合防公式注入 CSV 导出与全链路操作审计。
+5. **用现场渠道事实纠偏方案，用「多气泡偏好对」解决话术机器味**
+   - 销冠大脑项目中，蹲点发现一线真实动作是「先电话、后个人微信跟进」，及时叫停了与业务错配的企微监听方向；并把「AI 话术太官方」转化为可训练的 **`(脱敏上下文, AI 官方稿 Rejected, 真人多气泡连发 Chosen)`** 对照飞轮（客户端 30–60 秒未采纳自动脱敏捕获 + 销冠盲测验收），打通从短期 Prompt 规范到长期 Few-Shot / DPO 的演进路径。
+
+</details>
+
+---
+
+<details>
+<summary><h3>我的 FDE 交付方法论与技术底座&nbsp;&nbsp;<img src="https://img.shields.io/badge/5_%E6%9D%A1%E5%BA%95%E5%BA%A7-%E5%B1%95%E5%BC%80_%2F_%E6%8A%98%E5%8F%A0-0a4fd8?style=flat-square&labelColor=1d1d1f" height="20" align="absmiddle" alt="展开 / 折叠" /></h3></summary>
+
+- **1. 蹲点翻真单，绝不问「你们 SOP 是什么」**：用自建的**《摸业务 SOP 五问清单》**带主管 30 分钟过 10–20 个近期真单（触发入口 → Read Tools → Write Tool Schema → 升级路由 → 工具层 RBAC 与人工确认红线），3–5 天同步产出真实架构与首批 Eval 测试集。
+- **2. 拆分「流程 / 数字化 / 模型」，数据没打通前敢于说「先不做 AI」**：绝不在三张对不齐的表上面硬套智能体；先收口数据源与单一事实源，划死**「不做清单」**，选一条两周可验证的垂直主线打穿 MVP。
+- **3. 评测驱动开发（EDD）与诚实净工时 ROI 台账**：上线前先锁定硬门槛（零越权、零未经授权外发、零关键政策编造），走「离线盲测 → 旁路对照 → 小范围人工确认试点」三步；算收益时扣除审核、改稿、转人工、返工与运维工时，只认**真实净节省工时**。
+- **4. 以 MySQL 为转型第一站 + 人工 Code Review**：系统学完整本 **MySQL** 教材并刷完整套习题打下扎实的关系型数据建模底子，进而拓展至 `Python / FastAPI / TypeScript / React / Astro / SQLite` 实战交付，坚持对 AI 生成代码做独立架构与安全审查、配齐自动化测试，严守「先本地预览、确认后再上线」。
+- **5. 大模型一线实践底子**：在**字节跳动**深度参与**即梦 AI 视频大模型（Seedance 2.0）**的多模态 Prompt Engineering（该模型训练发布后因强悍能力引发国内外广泛热议），在**小红书**负责大模型语料标注体系搭建与 badcase 治理。
+
+</details>
+
+---
+
+<details>
+<summary><h3>正在精读与代码之外&nbsp;&nbsp;<img src="https://img.shields.io/badge/%E4%B9%A6%E5%8D%95_%26_%E7%94%9F%E6%B4%BB-%E5%B1%95%E5%BC%80_%2F_%E6%8A%98%E5%8F%A0-0a4fd8?style=flat-square&labelColor=1d1d1f" height="20" align="absmiddle" alt="展开 / 折叠" /></h3></summary>
+
+- **📚 正在精读**：李博杰《深入理解 AI Agent：设计原理与工程实践》——重点把书里的 **Harness 工程（模型之外的竞争力）、观察/动作空间边界与护栏编排** 对照印证到一线 FDE 生产系统里，也顺手丢进了自己做的 [书中人](https://bookpersonae.dewyue.com) 里边问边读。
+- **🌊 代码之外**：[在线简历](https://www.dewyue.com/resume) · [完整作品与主页](https://www.dewyue.com/projects) · [潜水 · 街舞 · 攀岩 · 观影与咖啡](https://www.dewyue.com/interests) — *Just do it, Just Dewy.*
+
+</details>
