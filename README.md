@@ -9,7 +9,7 @@
 
 > 进到企业一线看真实流程，分清真需求和伪需求、先画好不做清单，再亲手把克制好用、经得起评测和故障考验的 AI 工具写出来，交到业务手里每天用起来。
 
-🌐 [dewyue.com](https://www.dewyue.com) · [English Site](https://www.dewyue.com/en) · 📖 [工程综述](https://www.dewyue.com/overview) · 📄 [在线简历](https://www.dewyue.com/resume) · [![Email](https://img.shields.io/badge/Email-iKevinAyuso%40163.com-e8effc?style=flat-square&labelColor=0a4fd8)](mailto:iKevinAyuso@163.com)
+[![Email](https://img.shields.io/badge/Email-iKevinAyuso%40163.com-e8effc?style=flat-square&labelColor=0a4fd8)](mailto:iKevinAyuso@163.com)
 
 <details>
 <summary><sub>🌐 English Intro</sub></summary>
