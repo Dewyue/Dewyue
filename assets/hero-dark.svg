@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="114" viewBox="0 0 840 114" fill="none" role="img" aria-label="王悦.Dewy — 驻场 FDE · AI · 产品 · 设计 · 工程师">
+  <defs>
+    <pattern id="hdots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="rgba(240,246,252,0.08)" />
+    </pattern>
+    <linearGradient id="hfade" x1="470" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000" stop-opacity="0" />
+      <stop offset="55%" stop-color="#fff" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#fff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="hmask">
+      <rect x="470" y="0" width="370" height="114" fill="url(#hfade)" />
+    </mask>
+    <style>
+      .word { font: 600 32px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif; letter-spacing: -0.02em; }
+      .say { font: 400 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif; }
+      .meta { font: 400 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.03em; }
+      .drift { animation: heroDrift 16s ease-in-out infinite alternate; }
+      @keyframes heroDrift {
+        0% { transform: translate(0px, 0px); }
+        100% { transform: translate(-10px, 4px); }
+      }
+    </style>
+  </defs>
+  <rect width="840" height="114" fill="#0d1117" />
+  <g mask="url(#hmask)">
+    <rect x="470" y="0" width="370" height="114" fill="url(#hdots)" />
+    <g class="drift" stroke="rgba(240,246,252,0.11)" stroke-width="1" fill="none">
+      <path d="M525,120 C570,74 645,70 710,44 C766,22 810,6 855,0" />
+      <path d="M585,120 C630,86 702,80 762,56 C806,38 836,24 862,18" />
+      <path d="M652,120 C695,96 752,92 802,74 C832,63 850,56 868,52" />
+    </g>
+  </g>
+  <text x="2" y="38" class="word"><tspan fill="#f0f6fc">王悦</tspan><tspan fill="#6e7681">.Dewy</tspan></text>
+  <text x="2" y="72" class="say" fill="#8b949e">驻场 FDE · AI · 产品 · 设计 · 工程师</text>
+  <text x="2" y="96" class="say" fill="#8b949e">把真实业务卡点，做成克制好用的 AI 工具。</text>
+  <text x="836" y="28" text-anchor="end" class="meta" fill="#6e7681">SHANGHAI · FDE / AI PRODUCT</text>
+</svg>

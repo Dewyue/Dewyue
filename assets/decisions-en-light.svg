@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="74" viewBox="0 0 820 74" fill="none" role="img" aria-label="Key Engineering Decisions">
+  <style>
+    .k { font: 600 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif; }
+    .v { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif; }
+  </style>
+  <rect width="820" height="74" fill="#ffffff" />
+  <g>
+    <rect x="0.5" y="2.5" width="403" height="30" rx="15" fill="#fafaf9" stroke="rgba(23,24,26,0.11)" stroke-width="1" />
+    <text x="16" y="21.5" class="k" fill="#17181a">Architecture</text>
+    <line x1="104" y1="11" x2="104" y2="24" stroke="rgba(23,24,26,0.14)" stroke-width="1" />
+    <text x="116" y="21.5" class="v" fill="#6f6e68">Independent Service · Zero CRM Lock-In</text>
+  </g>
+  <g>
+    <rect x="416.5" y="2.5" width="403" height="30" rx="15" fill="#fafaf9" stroke="rgba(23,24,26,0.11)" stroke-width="1" />
+    <text x="432" y="21.5" class="k" fill="#17181a">Evals</text>
+    <line x1="520" y1="11" x2="520" y2="24" stroke="rgba(23,24,26,0.14)" stroke-width="1" />
+    <text x="532" y="21.5" class="v" fill="#6f6e68">Dev / Holdout / Oracle RAG</text>
+  </g>
+  <g>
+    <rect x="0.5" y="40.5" width="403" height="30" rx="15" fill="#fafaf9" stroke="rgba(23,24,26,0.11)" stroke-width="1" />
+    <text x="16" y="59.5" class="k" fill="#17181a">Safety</text>
+    <line x1="104" y1="49" x2="104" y2="62" stroke="rgba(23,24,26,0.14)" stroke-width="1" />
+    <text x="116" y="59.5" class="v" fill="#6f6e68">Fail-Closed · Per-User OAuth · 5m Rollback</text>
+  </g>
+  <g>
+    <rect x="416.5" y="40.5" width="403" height="30" rx="15" fill="#fafaf9" stroke="rgba(23,24,26,0.11)" stroke-width="1" />
+    <text x="432" y="59.5" class="k" fill="#17181a">Flywheel</text>
+    <line x1="520" y1="49" x2="520" y2="62" stroke="rgba(23,24,26,0.14)" stroke-width="1" />
+    <text x="532" y="59.5" class="v" fill="#6f6e68">Bubble-Split Rejected vs Chosen</text>
+  </g>
+</svg>
