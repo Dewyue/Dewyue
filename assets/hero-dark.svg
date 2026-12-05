@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="114" viewBox="0 0 840 114" fill="none" role="img" aria-label="王悦.Dewy — 驻场 FDE · AI · 产品 · 设计 · 工程师">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="114" viewBox="0 0 840 114" fill="none" role="img" aria-label="王悦.Dewy — FDE · AI · 产品 · 设计 · 工程师">
   <defs>
     <pattern id="hdots" width="12" height="12" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.85" fill="rgba(240,246,252,0.08)" />
@@ -32,7 +32,7 @@
     </g>
   </g>
   <text x="2" y="38" class="word"><tspan fill="#f0f6fc">王悦</tspan><tspan fill="#6e7681">.Dewy</tspan></text>
-  <text x="2" y="72" class="say" fill="#8b949e">驻场 FDE · AI · 产品 · 设计 · 工程师</text>
+  <text x="2" y="72" class="say" fill="#8b949e">FDE · AI · 产品 · 设计 · 工程师</text>
   <text x="2" y="96" class="say" fill="#8b949e">把真实业务卡点，做成克制好用的 AI 工具。</text>
   <text x="836" y="28" text-anchor="end" class="meta" fill="#6e7681">SHANGHAI · FDE / AI PRODUCT</text>
 </svg>
