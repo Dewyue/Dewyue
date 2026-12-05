@@ -167,12 +167,6 @@
 
 </details>
 
-<p>
-  <a href="https://intro.dewyue.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/topo-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/topo-light.svg" />
-      <img src="./assets/topo-light.svg" alt="© 2026 王悦 · Dewy — 上海，中国 · Just do it, Just Dewy · dewyue.com" width="100%" />
-    </picture>
-  </a>
-</p>
+---
+
+<sub>© 2026 王悦 · Dewy &nbsp;·&nbsp; 上海，中国 &nbsp;·&nbsp; Just do it, Just Dewy &nbsp;·&nbsp; [intro.dewyue.com ↗](https://intro.dewyue.com/)</sub>
